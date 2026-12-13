@@ -1,0 +1,19 @@
+# Device-specific settings (contains the admin PIN hash)
+*_Settings.json
+*_Settings.json.*.tmp
+*_Settings.json.invalid-*
+
+# Legacy INI settings (could contain a plain-text password)
+*_Settings.ini
+
+# Logs and temporary files
+*_debug.log
+*_debug.log.*.bak
+*.rdp
+
+# Backup of the files before the 1.1 rework (delete after review)
+_Backup_*/
+
+# Test output
+UnitTest/TestResults/
+testResults.xml
