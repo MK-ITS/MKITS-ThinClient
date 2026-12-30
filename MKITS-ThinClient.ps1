@@ -24,8 +24,8 @@
 # E-Mail: hello@mk-itsolutions.tech - https://github.com/MK-ITS/MKITS-ThinClient
 # ----------------------------------------------------------------------------
 # Creation Date / Author:    31.01.2026 / MK
-# Version Date / Editor:     13.12.2026 / MK
-# Version Number:            2.4.0.0
+# Version Date / Editor:     30.12.2026 / MK
+# Version Number:            2.5.0.0
 
 #Requires -Version 5.1
 
@@ -308,7 +308,7 @@ $script:ShowErrorMessage = {
 ############################################ set variables ############################################
 #-----------------------------------------------------------------------------------------------------#
 
-$script:appVersion = '2.4.0.0'
+$script:appVersion = '2.5.0.0'
 $script:entryScriptPath = $PSCommandPath
 $script:scriptRoot = Split-Path -Parent $PSCommandPath
 # Resource folder: named like the program, without extension (main window, application

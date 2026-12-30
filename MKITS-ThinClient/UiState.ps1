@@ -11,12 +11,32 @@
 # (see LICENSE); commercial use needs a license from MK-ITSolutions (LICENSING.md).
 # ----------------------------------------------------------------------------
 
+function Test-DefaultHostConfigured {
+	return (-not [string]::IsNullOrWhiteSpace([string]$script:settings['App']['DefaultHost']))
+}
+
+function Confirm-FixedIpAvailable {
+	<#
+		.SYNOPSIS
+			"Fixed" needs a saved default address, otherwise the address field would be locked
+			without a usable address. Without one: shows a hint, unchecks the option and
+			returns $false.
+	#>
+	if (-not $checkFixedIp.Checked -or (Test-DefaultHostConfigured)) { return $true }
+	Write-ActivityLog -Category 'SETTINGS' -Message 'Fixed IP rejected: no default host.'
+	Show-AppMessage -Text (Get-UiTextFormatted 'FixedIpNoDefault' @()) -TitleKey 'InputTitle' -Icon ([System.Windows.Forms.MessageBoxIcon]::Warning) | Out-Null
+	$checkFixedIp.Checked = $false
+	$textBoxDefaultIp.Focus() | Out-Null
+	return $false
+}
+
 function Update-FixedIpUi {
-	$comboBoxIp.Enabled = -not $checkFixedIp.Checked
-	if ($checkFixedIp.Checked) {
+	# The address field is only locked if there is a default address to lock it to.
+	$locked = $checkFixedIp.Checked -and (Test-DefaultHostConfigured)
+	$comboBoxIp.Enabled = -not $locked
+	if ($locked) {
 		$comboBoxIp.BackColor = [System.Drawing.Color]::FromArgb(235, 235, 235)
-		$defaultHost = [string]$script:settings['App']['DefaultHost']
-		if (-not [string]::IsNullOrWhiteSpace($defaultHost)) { $comboBoxIp.Text = $defaultHost }
+		$comboBoxIp.Text = [string]$script:settings['App']['DefaultHost']
 	} else {
 		$comboBoxIp.BackColor = [System.Drawing.Color]::White
 	}
@@ -50,7 +70,7 @@ function Update-Tooltips {
 function Get-AppTitleText {
 	<#
 		.SYNOPSIS
-			Program name and version, e.g. "MKITS-ThinClient  -  Version 2.4.0.0" (with an en dash).
+			Program name and version, e.g. "MKITS-ThinClient  -  Version 2.5.0.0" (with an en dash).
 	#>
 	$name = [string]::Format((Get-UiText 'FormTitle'), $script:scriptBaseName)
 	$version = [string]::Format((Get-UiText 'LabelVersion'), $script:appVersion)

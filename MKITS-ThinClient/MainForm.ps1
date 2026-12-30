@@ -93,6 +93,8 @@ $buttonApplyDefaultIp_Click = {
 	if ($defaultHostText -eq '') {
 		$script:settings['App']['DefaultHost'] = ''
 		Write-ActivityLog -Category 'SETTINGS' -Message 'Default host cleared.'
+		# Without a default address there is nothing left to lock the address field to.
+		$checkFixedIp.Checked = $false
 		Set-HostListToCombo -SelectedText $comboBoxIp.Text
 		Save-SettingsFile
 		return
@@ -346,6 +348,8 @@ $checkDebugLog_CheckedChanged = {
 }
 
 $checkFixedIp_CheckedChanged = {
+	# Unchecking the option again raises this event a second time, which updates and saves.
+	if (-not $script:isInitializing -and -not (Confirm-FixedIpAvailable)) { return }
 	Update-FixedIpUi
 	Write-ActivityLog -Category 'SETTINGS' -Message "Fixed IP set: $($checkFixedIp.Checked)"
 	Save-SettingsFileIfReady

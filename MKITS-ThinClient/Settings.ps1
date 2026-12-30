@@ -144,7 +144,8 @@ function Set-SettingsToControls {
 		$comboLanguage.SelectedIndex = if ($languageIndex -lt $comboLanguage.Items.Count) { $languageIndex } else { 0 }
 	}
 	$textBoxDefaultIp.Text = [string]$app['DefaultHost']
-	$checkFixedIp.Checked = [bool]$app['FixedHost']
+	# "Fixed" without a default address has no effect (e.g. file edited by hand).
+	$checkFixedIp.Checked = [bool]$app['FixedHost'] -and (Test-DefaultHostConfigured)
 	$numericAutoConnect.Value = Get-IntValue -Value $app['AutoConnectSeconds'] -Default ([int]$numericAutoConnect.Value) -Min ([int]$numericAutoConnect.Minimum) -Max ([int]$numericAutoConnect.Maximum)
 	$numericShutdownDelay.Value = Get-IntValue -Value $app['ShutdownSeconds'] -Default ([int]$numericShutdownDelay.Value) -Min ([int]$numericShutdownDelay.Minimum) -Max ([int]$numericShutdownDelay.Maximum)
 	$script:lastShutdownDelayValue = [int]$numericShutdownDelay.Value
