@@ -329,6 +329,46 @@ Describe 'Admin area' {
 	}
 }
 
+Describe 'Fixed address' {
+	BeforeEach {
+		$script:settings = Get-ThinClientDefaultSettings
+		$checkFixedIp.Checked = $false
+		$comboBoxIp.Enabled = $true
+		$comboBoxIp.Text = ''
+		Mock Show-AppMessage { return }
+	}
+
+	It 'locks the address field to the default address' {
+		$script:settings['App']['DefaultHost'] = 'server01'
+		$checkFixedIp.Checked = $true
+		Confirm-FixedIpAvailable | Should -BeTrue
+		Update-FixedIpUi
+		$comboBoxIp.Enabled | Should -BeFalse
+		$comboBoxIp.Text | Should -Be 'server01'
+		Should -Invoke Show-AppMessage -Times 0 -Exactly
+	}
+
+	It 'rejects the option with a hint if there is no default address' {
+		$checkFixedIp.Checked = $true
+		Confirm-FixedIpAvailable | Should -BeFalse
+		$checkFixedIp.Checked | Should -BeFalse
+		Should -Invoke Show-AppMessage -Times 1 -Exactly
+	}
+
+	It 'never locks the address field without a default address' {
+		$checkFixedIp.Checked = $true
+		Update-FixedIpUi
+		$comboBoxIp.Enabled | Should -BeTrue
+	}
+
+	It 'ignores FixedHost in the settings file if there is no default address' {
+		$script:settings['App']['FixedHost'] = $true
+		Set-SettingsToControls
+		$checkFixedIp.Checked | Should -BeFalse
+		$comboBoxIp.Enabled | Should -BeTrue
+	}
+}
+
 Describe 'Info and license' {
 	It 'reads the license file with Windows line breaks (needed by the TextBox)' {
 		$path = Join-Path $TestDrive 'LICENSE'

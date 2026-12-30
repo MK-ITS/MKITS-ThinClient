@@ -2,7 +2,7 @@
 
 Macht aus einem Windows-PC einen RDP-Thin-Client: Nach dem Start verbindet sich das Programm (optional automatisch) per `mstsc.exe` mit einem Remotedesktop-Server und fährt den PC nach dem Ende der Sitzung herunter. Ein geschützter Admin-Bereich enthält Werkzeuge, um den PC als Kiosk-Gerät einzurichten.
 
-Version 2.4.0.0 · Windows PowerShell 5.1 · Windows 10/11 (auch Home) · Lizenz: [PolyForm Noncommercial 1.0.0](LICENSE) (kostenlos, nicht-kommerziell) oder [kommerziell](COMMERCIAL-LICENSE.md)
+Version 2.5.0.0 · Windows PowerShell 5.1 · Windows 10/11 (auch Home) · Lizenz: [PolyForm Noncommercial 1.0.0](LICENSE) (kostenlos, nicht-kommerziell) oder [kommerziell](COMMERCIAL-LICENSE.md)
 
 ## Start
 
@@ -100,7 +100,7 @@ Die Datei wird bei jeder Änderung in der Oberfläche atomar geschrieben (tempor
 |---|---|---|---|
 | `App.Language` | Text | `de` | `de`, `en`, `it`, `nl`, `zh`, `zh-Hans`, `ja`, `tlh` |
 | `App.DefaultHost` | Text | leer | RDS-Adresse (`host`, `host:port`, `[IPv6]:port`) |
-| `App.FixedHost` | bool | `false` | Adressauswahl auf `DefaultHost` sperren |
+| `App.FixedHost` | bool | `false` | Adressauswahl auf `DefaultHost` sperren; ohne `DefaultHost` wirkungslos |
 | `App.AutoConnectSeconds` | Zahl | `10` | Countdown bis zum automatischen Verbinden (0 = aus) |
 | `App.ShutdownSeconds` | Zahl | `15` | Countdown bis zum Herunterfahren nach der Sitzung: 0 = nicht automatisch herunterfahren, sonst 5–3600 |
 | `App.MinSessionSeconds` | Zahl | `60` | Mindestdauer einer Sitzung, damit danach heruntergefahren wird (0–3600, nur in der JSON-Datei) |
@@ -193,6 +193,11 @@ Weil die kostenlose Lizenz kommerzielle Nutzung ausschließt, ist MKITS-ThinClie
 
 Einzelheiten: [`LICENSING.md`](LICENSING.md). Beiträge nur mit Beitragsvereinbarung: [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CLA.md`](CLA.md).
 Jede Quelldatei trägt `SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 OR LicenseRef-MKITS-Commercial`.
+
+## Änderungen in 2.5.0.0
+
+- **Fix:** Die Option sperrt das Adressfeld nur noch, wenn eine RDS-Adresse gespeichert ist. Ohne Adresse erscheint beim Einschalten ein Hinweis, und die Option bleibt aus. Wird die RDS-Adresse gelöscht, schaltet sich *Fix* mit ab.
+- **Schließen:** Der Tooltip sagt jetzt in allen Sprachen, dass die Schaltfläche das Programm beendet.
 
 ## Änderungen in 2.4.0.0
 
