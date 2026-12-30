@@ -11,7 +11,7 @@ Danke für Ihr Interesse an MKITS-ThinClient. Fehlermeldungen, Vorschläge und C
 ### Fehler und Vorschläge
 
 - Fehler und Wünsche bitte als [Issue auf GitHub](https://github.com/MK-ITS/MKITS-ThinClient/issues) melden. Hilfreich sind Windows-Version und -Edition, Programmversion (Titelleiste) und, falls vorhanden, ein Auszug aus dem Debug-Log. Entfernen Sie vorher Kennwörter, Servernamen und andere vertrauliche Angaben.
-- Sicherheitslücken bitte **nicht** öffentlich melden, sondern per E-Mail an <hello@mk-itsolutions.tech>.
+- Sicherheitslücken bitte **nicht** öffentlich melden, sondern vertraulich über den Reiter **Security** → **Report a vulnerability** oder per E-Mail an <hello@mk-itsolutions.tech>.
 
 ### Code-Beiträge und Beitragsvereinbarung (CLA)
 
@@ -46,7 +46,7 @@ Thank you for your interest in MKITS-ThinClient. Bug reports, suggestions and co
 ### Bugs and suggestions
 
 - Please report bugs and requests as an [issue on GitHub](https://github.com/MK-ITS/MKITS-ThinClient/issues). Helpful details are the Windows version and edition, the program version (title bar) and, if available, an excerpt of the debug log. Remove passwords, server names and other confidential data first.
-- Please do **not** report security vulnerabilities in public; send them by e-mail to <hello@mk-itsolutions.tech>.
+- Please do **not** report security vulnerabilities in public; report them privately via the **Security** tab → **Report a vulnerability**, or by e-mail to <hello@mk-itsolutions.tech>.
 
 ### Code contributions and contributor license agreement (CLA)
 
